@@ -1,0 +1,24 @@
+name: Notify mini-xs-admin
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  notify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request a Mini sync
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::请在 vue-xs-admin 的 Actions secrets 中配置 SYNC_TOKEN。"
+            exit 1
+          fi
+          gh api --method POST repos/jsxiaosi/mini-xs-admin/dispatches \
+            --raw-field event_type=sync-vue-xs-admin
