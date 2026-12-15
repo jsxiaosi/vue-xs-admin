@@ -8,32 +8,24 @@ on:
 permissions: {}
 
 jobs:
-  notify-mini:
+  notify:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        repository:
+          - jsxiaosi/mini-xs-admin
+          - jsxiaosi/tauri-xs-admin
     steps:
-      - name: Request a Mini sync
+      - name: Request a downstream sync
         env:
           GH_TOKEN: ${{ secrets.SYNC_TOKEN }}
+          DOWNSTREAM_REPOSITORY: ${{ matrix.repository }}
         run: |
           if [ -z "$GH_TOKEN" ]; then
             echo "::error::请在 vue-xs-admin 的 Actions secrets 中配置 SYNC_TOKEN。"
             exit 1
           fi
-          gh api --method POST repos/jsxiaosi/mini-xs-admin/dispatches \
-            --raw-field event_type=sync-vue-xs-admin
-
-  notify-tauri:
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Request a Tauri full sync
-        env:
-          GH_TOKEN: ${{ secrets.TAURI_SYNC_TOKEN }}
-        run: |
-          if [ -z "$GH_TOKEN" ]; then
-            echo "::warning::请在 vue-xs-admin 的 Actions secrets 中配置 TAURI_SYNC_TOKEN。"
-            exit 0
-          fi
-          gh api --method POST repos/jsxiaosi/tauri-xs-admin/dispatches \
+          gh api --method POST "repos/$DOWNSTREAM_REPOSITORY/dispatches" \
             --raw-field event_type=sync-vue-xs-admin
