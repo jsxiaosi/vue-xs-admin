@@ -181,6 +181,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  element-plus@2.14.9: 7e0c6189dd563d5b1cc0fc60ebde315eb899fe24eef2aa045df74b5a8cab82f7
+
 importers:
 
   .:
@@ -220,7 +223,7 @@ importers:
         version: 6.1.0
       element-plus:
         specifier: ^2.14.9
-        version: 2.14.9(vue@3.5.47(typescript@6.0.3))
+        version: 2.14.9(patch_hash=7e0c6189dd563d5b1cc0fc60ebde315eb899fe24eef2aa045df74b5a8cab82f7)(vue@3.5.47(typescript@6.0.3))
       es6-promise:
         specifier: ^4.2.8
         version: 4.2.8
@@ -12459,7 +12462,7 @@ snapshots:
 
   electron-to-chromium@1.5.506: {}
 
-  element-plus@2.14.9(vue@3.5.47(typescript@6.0.3)):
+  element-plus@2.14.9(patch_hash=7e0c6189dd563d5b1cc0fc60ebde315eb899fe24eef2aa045df74b5a8cab82f7)(vue@3.5.47(typescript@6.0.3)):
     dependencies:
       '@ctrl/tinycolor': 4.3.2
       '@element-plus/icons-vue': 2.3.2(vue@3.5.47(typescript@6.0.3))
