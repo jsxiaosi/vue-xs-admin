@@ -1,0 +1,17 @@
+allowBuilds:
+  '@logicflow/core': true
+  '@parcel/watcher': true
+  core-js-pure: true
+  cwebp-bin: true
+  esbuild: true
+  gifsicle: true
+  jpegtran-bin: true
+  mozjpeg: true
+  optipng-bin: true
+  pngquant-bin: true
+minimumReleaseAgeExclude:
+  - '@jsxiaosi/commitlint-config@1.0.26'
+  - prettier@3.10.3
+  - vite@8.4.3
+  - '@jsxiaosi/eslint-config-prettier@1.0.26'
+  - '@jsxiaosi/eslint-config@1.0.26'

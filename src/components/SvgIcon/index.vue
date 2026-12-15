@@ -26,7 +26,7 @@
 </script>
 
 <template>
-  <el-icon v-if="isELIcon" :class="`svg-icon ${className}`">
+  <el-icon v-if="isELIcon" class="svg-icon" :class="className">
     <component :is="name" />
   </el-icon>
   <i v-else class="svg-icon" :class="className">
