@@ -1,7 +1,7 @@
 import type { Dayjs } from 'dayjs';
 import type { Plugin, ResolvedConfig } from 'vite';
 import dayjs from 'dayjs';
-import duration from 'dayjs/plugin/duration';
+import duration from 'dayjs/plugin/duration.js';
 import { readdir, stat } from 'fs';
 import { green } from 'kolorist';
 import { join } from 'path';

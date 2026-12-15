@@ -22,6 +22,7 @@
       "element-plus/lib/locale",
       "@intlify/unplugin-vue-i18n/messages"
     ],
+    
     "allowImportingTsExtensions": true,
     /* Linting */
     "strict": true,

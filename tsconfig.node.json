@@ -4,7 +4,8 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "types": ["vite/client"],
-    "allowSyntheticDefaultImports": true
+    "allowSyntheticDefaultImports": true,
+    "rewriteRelativeImportExtensions": true
   },
   "include": ["vite.config.ts", "build", "types", "mock"]
 }

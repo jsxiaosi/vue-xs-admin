@@ -2,12 +2,12 @@
 
 import { defineConfig } from 'vite';
 
-import { createViteBuild } from './build/vite/build';
-import { createViteCSS } from './build/vite/css';
-import { createViteOptimizeDeps } from './build/vite/optimizeDeps';
-import { createVitePlugins } from './build/vite/plugin';
-import { createViteResolve } from './build/vite/resolve';
-import { createViteServer } from './build/vite/server';
+import { createViteBuild } from './build/vite/build.ts';
+import { createViteCSS } from './build/vite/css.ts';
+import { createViteOptimizeDeps } from './build/vite/optimizeDeps.ts';
+import { createVitePlugins } from './build/vite/plugin/index.ts';
+import { createViteResolve } from './build/vite/resolve.ts';
+import { createViteServer } from './build/vite/server.ts';
 
 // https://vitejs.dev/config/
 export default defineConfig(configEnv => {
@@ -24,7 +24,7 @@ export default defineConfig(configEnv => {
     logLevel: 'info',
     oxc: {},
     // 解析配置
-    resolve: createViteResolve(mode, __dirname),
+    resolve: createViteResolve(mode, import.meta.dirname),
     // 插件配置
     plugins: createVitePlugins(isBuild, configEnv),
     // 服务配置
@@ -32,9 +32,7 @@ export default defineConfig(configEnv => {
     // 打包配置
     build: {
       ...createViteBuild(),
-      rolldownOptions: {
-        debug: {}, // enable debug mode
-      },
+      rolldownOptions: {},
     },
     // 依赖优化配置
     optimizeDeps: createViteOptimizeDeps(),
