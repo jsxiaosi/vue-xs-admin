@@ -69,7 +69,7 @@
     return a.value - b.value;
   });
 
-  const barOption: echarts.EChartsOption = {
+  const barOption: createEChartsOption = {
     grid: {
       left: '1%',
       right: '10%',
