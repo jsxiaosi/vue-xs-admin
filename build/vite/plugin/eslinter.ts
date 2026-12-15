@@ -1,9 +1,9 @@
+import type { ConfigEnv } from 'vite';
 /**
  * eslint
  * https://bitbucket.org/unimorphic/vite-plugin-linter/src/master/
  */
 import { EsLinter, linterPlugin, TypeScriptLinter } from 'vite-plugin-linter';
-import type { ConfigEnv } from 'vite';
 
 export function configEsLinterPlugin(configEnv: ConfigEnv) {
   const esLinterPlugin = linterPlugin({
@@ -19,7 +19,7 @@ export function configEsLinterPlugin(configEnv: ConfigEnv) {
       'build/**/*.ts',
       'vite.config.ts',
     ],
-    //运行的lint类型（这里运行了eslint typeScriptLint）注意：目前这个插件好像还没支持styleLint没看到有相关的define
+    // 运行的lint类型（这里运行了eslint typeScriptLint）注意：目前这个插件好像还没支持styleLint没看到有相关的define
     linters: [
       new EsLinter({
         // 环境变量

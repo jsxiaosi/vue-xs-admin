@@ -1,6 +1,9 @@
 *.local
 
 .DS_Store
+.rolldown
+.codex
+
 package-lock.json
 yarn-error.log
 
@@ -8,3 +11,4 @@ bin
 dist
 dist_electron
 node_modules
+openspec

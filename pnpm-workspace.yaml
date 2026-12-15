@@ -1,0 +1,21 @@
+allowBuilds:
+  '@logicflow/core': true
+  '@parcel/watcher': true
+  core-js-pure: true
+  cwebp-bin: true
+  esbuild: true
+  gifsicle: true
+  jpegtran-bin: true
+  mozjpeg: true
+  optipng-bin: true
+  pngquant-bin: true
+minimumReleaseAgeExclude:
+  - '@jsxiaosi/commitlint-config@1.0.26'
+  - prettier@3.10.3
+  - vite@8.4.3
+  - '@jsxiaosi/eslint-config-prettier@1.0.26'
+  - '@jsxiaosi/eslint-config@1.0.26'
+patchedDependencies:
+  # TODO: 升级到包含官方 PR #25230 的 Element Plus 正式版后，删除此临时补丁和对应的 .patch 文件，更新锁文件。
+  # https://github.com/element-plus/element-plus/pull/25230
+  element-plus@2.14.9: patches/element-plus@2.14.9.patch

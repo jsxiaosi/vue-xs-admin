@@ -5,15 +5,14 @@
     "jsxImportSource": "vue",
     "lib": ["ES2020", "DOM", "DOM.Iterable"],
     "useDefineForClassFields": true,
-    "baseUrl": "./",
     "module": "ESNext",
 
     /* Bundler mode */
     "moduleResolution": "bundler",
 
     "paths": {
-      "@/*": ["src/*"],
-      "#/*": ["types/*"]
+      "@/*": ["./src/*"],
+      "#/*": ["./types/*"]
     },
     "resolveJsonModule": true,
     "types": [
@@ -23,6 +22,7 @@
       "element-plus/lib/locale",
       "@intlify/unplugin-vue-i18n/messages"
     ],
+    
     "allowImportingTsExtensions": true,
     /* Linting */
     "strict": true,
