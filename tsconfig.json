@@ -22,7 +22,6 @@
       "element-plus/lib/locale",
       "@intlify/unplugin-vue-i18n/messages"
     ],
-    
     "allowImportingTsExtensions": true,
     /* Linting */
     "strict": true,
@@ -36,6 +35,7 @@
   },
 
   "references": [{ "path": "./tsconfig.node.json" }],
+  "files": ["node_modules/vite-plugin-svg-icons/client.d.ts"],
   "include": ["src", "types", "tests"],
   "exclude": ["node_modules", "dist", "**/*.js", "discard/"]
 }
