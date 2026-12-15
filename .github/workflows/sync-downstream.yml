@@ -9,6 +9,7 @@ permissions: {}
 
 jobs:
   notify:
+    name: ${{ github.event.repository.name }} → ${{ matrix.repository }}
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     strategy:
